@@ -1,0 +1,850 @@
+{
+  "matches": 2907,
+  "goals": 6645,
+  "goals_per_match": 2.286,
+  "outcome_pct": {
+    "H": 36.5,
+    "D": 32.7,
+    "A": 30.8
+  },
+  "both_scored_pct": 47.2,
+  "goalless_pct": 12.3,
+  "home_goals_per_match": 1.208,
+  "away_goals_per_match": 1.078,
+  "by_season": [
+    {
+      "season": "2015-2016",
+      "matches": 306,
+      "goals": 676,
+      "gpm": 2.209,
+      "home_win_pct": 37.582,
+      "draw_pct": 33.007
+    },
+    {
+      "season": "2016-2017",
+      "matches": 306,
+      "goals": 690,
+      "gpm": 2.255,
+      "home_win_pct": 37.255,
+      "draw_pct": 29.739
+    },
+    {
+      "season": "2017-2018",
+      "matches": 306,
+      "goals": 718,
+      "gpm": 2.346,
+      "home_win_pct": 38.562,
+      "draw_pct": 31.699
+    },
+    {
+      "season": "2018-2019",
+      "matches": 306,
+      "goals": 729,
+      "gpm": 2.382,
+      "home_win_pct": 33.987,
+      "draw_pct": 34.967
+    },
+    {
+      "season": "2019-2020",
+      "matches": 306,
+      "goals": 692,
+      "gpm": 2.261,
+      "home_win_pct": 36.275,
+      "draw_pct": 31.699
+    },
+    {
+      "season": "2020-2021",
+      "matches": 306,
+      "goals": 765,
+      "gpm": 2.5,
+      "home_win_pct": 31.046,
+      "draw_pct": 36.601
+    },
+    {
+      "season": "2021-2022",
+      "matches": 306,
+      "goals": 673,
+      "gpm": 2.199,
+      "home_win_pct": 36.928,
+      "draw_pct": 34.314
+    },
+    {
+      "season": "2022-2023",
+      "matches": 306,
+      "goals": 657,
+      "gpm": 2.147,
+      "home_win_pct": 38.562,
+      "draw_pct": 33.333
+    },
+    {
+      "season": "2023-2024",
+      "matches": 306,
+      "goals": 730,
+      "gpm": 2.386,
+      "home_win_pct": 37.582,
+      "draw_pct": 30.065
+    },
+    {
+      "season": "2024-2025",
+      "matches": 153,
+      "goals": 315,
+      "gpm": 2.059,
+      "home_win_pct": 37.255,
+      "draw_pct": 30.719
+    }
+  ],
+  "team_all_time": [
+    {
+      "team": "Ahly SC",
+      "played": 323,
+      "wins": 234,
+      "draws": 68,
+      "losses": 21,
+      "gf": 634,
+      "ga": 185,
+      "points": 770,
+      "clean_sheets": 187,
+      "ppg": 2.384,
+      "gf_per_match": 1.963,
+      "ga_per_match": 0.573
+    },
+    {
+      "team": "Pyramids FC",
+      "played": 221,
+      "wins": 132,
+      "draws": 59,
+      "losses": 30,
+      "gf": 380,
+      "ga": 187,
+      "points": 455,
+      "clean_sheets": 97,
+      "ppg": 2.059,
+      "gf_per_match": 1.719,
+      "ga_per_match": 0.846
+    },
+    {
+      "team": "Zamalek",
+      "played": 323,
+      "wins": 191,
+      "draws": 74,
+      "losses": 58,
+      "gf": 509,
+      "ga": 276,
+      "points": 647,
+      "clean_sheets": 140,
+      "ppg": 2.003,
+      "gf_per_match": 1.576,
+      "ga_per_match": 0.854
+    },
+    {
+      "team": "El Masry",
+      "played": 323,
+      "wins": 131,
+      "draws": 108,
+      "losses": 84,
+      "gf": 412,
+      "ga": 342,
+      "points": 501,
+      "clean_sheets": 114,
+      "ppg": 1.551,
+      "gf_per_match": 1.276,
+      "ga_per_match": 1.059
+    },
+    {
+      "team": "Modern Sport",
+      "played": 119,
+      "wins": 46,
+      "draws": 39,
+      "losses": 34,
+      "gf": 132,
+      "ga": 109,
+      "points": 177,
+      "clean_sheets": 49,
+      "ppg": 1.487,
+      "gf_per_match": 1.109,
+      "ga_per_match": 0.916
+    },
+    {
+      "team": "Smouha",
+      "played": 323,
+      "wins": 115,
+      "draws": 124,
+      "losses": 84,
+      "gf": 395,
+      "ga": 364,
+      "points": 469,
+      "clean_sheets": 111,
+      "ppg": 1.452,
+      "gf_per_match": 1.223,
+      "ga_per_match": 1.127
+    },
+    {
+      "team": "Zed FC",
+      "played": 51,
+      "wins": 17,
+      "draws": 21,
+      "losses": 13,
+      "gf": 63,
+      "ga": 48,
+      "points": 72,
+      "clean_sheets": 15,
+      "ppg": 1.412,
+      "gf_per_match": 1.235,
+      "ga_per_match": 0.941
+    },
+    {
+      "team": "Ismaily",
+      "played": 323,
+      "wins": 105,
+      "draws": 110,
+      "losses": 108,
+      "gf": 361,
+      "ga": 360,
+      "points": 425,
+      "clean_sheets": 102,
+      "ppg": 1.316,
+      "gf_per_match": 1.118,
+      "ga_per_match": 1.115
+    },
+    {
+      "team": "El Makasa",
+      "played": 238,
+      "wins": 81,
+      "draws": 65,
+      "losses": 92,
+      "gf": 283,
+      "ga": 299,
+      "points": 308,
+      "clean_sheets": 68,
+      "ppg": 1.294,
+      "gf_per_match": 1.189,
+      "ga_per_match": 1.256
+    },
+    {
+      "team": "Enppi SC",
+      "played": 323,
+      "wins": 100,
+      "draws": 118,
+      "losses": 105,
+      "gf": 357,
+      "ga": 362,
+      "points": 418,
+      "clean_sheets": 104,
+      "ppg": 1.294,
+      "gf_per_match": 1.105,
+      "ga_per_match": 1.121
+    },
+    {
+      "team": "Talaea El Gaish",
+      "played": 323,
+      "wins": 95,
+      "draws": 118,
+      "losses": 110,
+      "gf": 315,
+      "ga": 360,
+      "points": 403,
+      "clean_sheets": 119,
+      "ppg": 1.248,
+      "gf_per_match": 0.975,
+      "ga_per_match": 1.115
+    },
+    {
+      "team": "El Mokawloon",
+      "played": 306,
+      "wins": 92,
+      "draws": 102,
+      "losses": 112,
+      "gf": 335,
+      "ga": 371,
+      "points": 378,
+      "clean_sheets": 82,
+      "ppg": 1.235,
+      "gf_per_match": 1.095,
+      "ga_per_match": 1.212
+    },
+    {
+      "team": "Alassiouty SC",
+      "played": 34,
+      "wins": 10,
+      "draws": 12,
+      "losses": 12,
+      "gf": 43,
+      "ga": 41,
+      "points": 42,
+      "clean_sheets": 5,
+      "ppg": 1.235,
+      "gf_per_match": 1.265,
+      "ga_per_match": 1.206
+    },
+    {
+      "team": "Ittihad Alex",
+      "played": 323,
+      "wins": 96,
+      "draws": 105,
+      "losses": 122,
+      "gf": 333,
+      "ga": 404,
+      "points": 393,
+      "clean_sheets": 93,
+      "ppg": 1.217,
+      "gf_per_match": 1.031,
+      "ga_per_match": 1.251
+    },
+    {
+      "team": "Bank El Ahly",
+      "played": 153,
+      "wins": 43,
+      "draws": 56,
+      "losses": 54,
+      "gf": 182,
+      "ga": 188,
+      "points": 185,
+      "clean_sheets": 42,
+      "ppg": 1.209,
+      "gf_per_match": 1.19,
+      "ga_per_match": 1.229
+    },
+    {
+      "team": "Petrojet",
+      "played": 153,
+      "wins": 44,
+      "draws": 52,
+      "losses": 57,
+      "gf": 138,
+      "ga": 158,
+      "points": 184,
+      "clean_sheets": 55,
+      "ppg": 1.203,
+      "gf_per_match": 0.902,
+      "ga_per_match": 1.033
+    },
+    {
+      "team": "Cleopatra FC",
+      "played": 153,
+      "wins": 40,
+      "draws": 63,
+      "losses": 50,
+      "gf": 180,
+      "ga": 182,
+      "points": 183,
+      "clean_sheets": 40,
+      "ppg": 1.196,
+      "gf_per_match": 1.176,
+      "ga_per_match": 1.19
+    },
+    {
+      "team": "Entag El Harby",
+      "played": 204,
+      "wins": 56,
+      "draws": 74,
+      "losses": 74,
+      "gf": 214,
+      "ga": 246,
+      "points": 242,
+      "clean_sheets": 57,
+      "ppg": 1.186,
+      "gf_per_match": 1.049,
+      "ga_per_match": 1.206
+    },
+    {
+      "team": "Pharco FC",
+      "played": 119,
+      "wins": 30,
+      "draws": 50,
+      "losses": 39,
+      "gf": 101,
+      "ga": 118,
+      "points": 140,
+      "clean_sheets": 43,
+      "ppg": 1.176,
+      "gf_per_match": 0.849,
+      "ga_per_match": 0.992
+    },
+    {
+      "team": "Wadi Degla",
+      "played": 204,
+      "wins": 54,
+      "draws": 69,
+      "losses": 81,
+      "gf": 208,
+      "ga": 245,
+      "points": 231,
+      "clean_sheets": 59,
+      "ppg": 1.132,
+      "gf_per_match": 1.02,
+      "ga_per_match": 1.201
+    },
+    {
+      "team": "El Gouna",
+      "played": 187,
+      "wins": 48,
+      "draws": 61,
+      "losses": 78,
+      "gf": 181,
+      "ga": 245,
+      "points": 205,
+      "clean_sheets": 54,
+      "ppg": 1.096,
+      "gf_per_match": 0.968,
+      "ga_per_match": 1.31
+    },
+    {
+      "team": "El Dakhlia",
+      "played": 204,
+      "wins": 42,
+      "draws": 74,
+      "losses": 88,
+      "gf": 186,
+      "ga": 269,
+      "points": 200,
+      "clean_sheets": 56,
+      "ppg": 0.98,
+      "gf_per_match": 0.912,
+      "ga_per_match": 1.319
+    },
+    {
+      "team": "Eastern Company",
+      "played": 34,
+      "wins": 7,
+      "draws": 12,
+      "losses": 15,
+      "gf": 33,
+      "ga": 56,
+      "points": 33,
+      "clean_sheets": 5,
+      "ppg": 0.971,
+      "gf_per_match": 0.971,
+      "ga_per_match": 1.647
+    },
+    {
+      "team": "Aswan SC",
+      "played": 170,
+      "wins": 37,
+      "draws": 50,
+      "losses": 83,
+      "gf": 155,
+      "ga": 249,
+      "points": 161,
+      "clean_sheets": 35,
+      "ppg": 0.947,
+      "gf_per_match": 0.912,
+      "ga_per_match": 1.465
+    },
+    {
+      "team": "Harras Hodoud",
+      "played": 153,
+      "wins": 30,
+      "draws": 47,
+      "losses": 76,
+      "gf": 116,
+      "ga": 194,
+      "points": 137,
+      "clean_sheets": 39,
+      "ppg": 0.895,
+      "gf_per_match": 0.758,
+      "ga_per_match": 1.268
+    },
+    {
+      "team": "El Mahalla",
+      "played": 153,
+      "wins": 27,
+      "draws": 53,
+      "losses": 73,
+      "gf": 112,
+      "ga": 206,
+      "points": 134,
+      "clean_sheets": 38,
+      "ppg": 0.876,
+      "gf_per_match": 0.732,
+      "ga_per_match": 1.346
+    },
+    {
+      "team": "Baladiya",
+      "played": 34,
+      "wins": 7,
+      "draws": 7,
+      "losses": 20,
+      "gf": 31,
+      "ga": 65,
+      "points": 28,
+      "clean_sheets": 8,
+      "ppg": 0.824,
+      "gf_per_match": 0.912,
+      "ga_per_match": 1.912
+    },
+    {
+      "team": "El Raja",
+      "played": 34,
+      "wins": 5,
+      "draws": 12,
+      "losses": 17,
+      "gf": 24,
+      "ga": 53,
+      "points": 27,
+      "clean_sheets": 11,
+      "ppg": 0.794,
+      "gf_per_match": 0.706,
+      "ga_per_match": 1.559
+    },
+    {
+      "team": "Tanta SC",
+      "played": 102,
+      "wins": 14,
+      "draws": 37,
+      "losses": 51,
+      "gf": 70,
+      "ga": 138,
+      "points": 79,
+      "clean_sheets": 27,
+      "ppg": 0.775,
+      "gf_per_match": 0.686,
+      "ga_per_match": 1.353
+    },
+    {
+      "team": "Nogoom FC",
+      "played": 34,
+      "wins": 5,
+      "draws": 11,
+      "losses": 18,
+      "gf": 30,
+      "ga": 46,
+      "points": 26,
+      "clean_sheets": 7,
+      "ppg": 0.765,
+      "gf_per_match": 0.882,
+      "ga_per_match": 1.353
+    },
+    {
+      "team": "El Nasr Tadeen",
+      "played": 34,
+      "wins": 7,
+      "draws": 5,
+      "losses": 22,
+      "gf": 27,
+      "ga": 66,
+      "points": 26,
+      "clean_sheets": 3,
+      "ppg": 0.765,
+      "gf_per_match": 0.794,
+      "ga_per_match": 1.941
+    },
+    {
+      "team": "El Shorta",
+      "played": 34,
+      "wins": 3,
+      "draws": 16,
+      "losses": 15,
+      "gf": 30,
+      "ga": 48,
+      "points": 25,
+      "clean_sheets": 10,
+      "ppg": 0.735,
+      "gf_per_match": 0.882,
+      "ga_per_match": 1.412
+    },
+    {
+      "team": "El Sharkia",
+      "played": 34,
+      "wins": 5,
+      "draws": 8,
+      "losses": 21,
+      "gf": 24,
+      "ga": 48,
+      "points": 23,
+      "clean_sheets": 7,
+      "ppg": 0.676,
+      "gf_per_match": 0.706,
+      "ga_per_match": 1.412
+    },
+    {
+      "team": "El Nasr",
+      "played": 34,
+      "wins": 4,
+      "draws": 10,
+      "losses": 20,
+      "gf": 33,
+      "ga": 60,
+      "points": 22,
+      "clean_sheets": 4,
+      "ppg": 0.647,
+      "gf_per_match": 0.971,
+      "ga_per_match": 1.765
+    },
+    {
+      "team": "FC Masr",
+      "played": 34,
+      "wins": 3,
+      "draws": 12,
+      "losses": 19,
+      "gf": 18,
+      "ga": 57,
+      "points": 21,
+      "clean_sheets": 8,
+      "ppg": 0.618,
+      "gf_per_match": 0.529,
+      "ga_per_match": 1.676
+    }
+  ],
+  "best_attack_regulars": "Ahly SC",
+  "best_defence_regulars": "Ahly SC",
+  "points_leader_by_season": {
+    "2015-2016": "Ahly SC",
+    "2016-2017": "Ahly SC",
+    "2017-2018": "Ahly SC",
+    "2018-2019": "Ahly SC",
+    "2019-2020": "Ahly SC",
+    "2020-2021": "Zamalek",
+    "2021-2022": "Zamalek",
+    "2022-2023": "Ahly SC",
+    "2023-2024": "Ahly SC"
+  },
+  "top_scorers": {
+    "Hossam Hassan": 77,
+    "Abdallah El Said": 76,
+    "Zizo": 73,
+    "Mohamed Sherif": 63,
+    "Ahmed Ali": 62,
+    "Karim Bambo": 59,
+    "Ahmed El Sheikh": 58,
+    "Seifeddine Jaziri": 53,
+    "Kahraba": 51,
+    "Mostafa Fathi": 50
+  },
+  "top_assists": {
+    "Abdallah El Said": 64,
+    "Hussein El Shahat": 54,
+    "Mohamed Hamdi": 54,
+    "Zizo": 50,
+    "Afsha": 50,
+    "Ali Ma\u00e2loul": 46,
+    "Ibrahim Hassan": 45,
+    "Mohamed Ibrahim": 39,
+    "Joseph Ngwem": 36,
+    "Mohamed Farouk": 35
+  },
+  "penalty_goals": 1007,
+  "penalty_share_pct": 15.2,
+  "own_goals": 160,
+  "own_goal_share_pct": 2.41,
+  "top_scorelines": {
+    "1-1": 412,
+    "0-0": 358,
+    "1-0": 323,
+    "0-1": 299,
+    "2-1": 221,
+    "1-2": 203,
+    "2-0": 182,
+    "0-2": 161
+  },
+  "biggest_wins": [
+    {
+      "date": "2021-08-28",
+      "match": "Pyramids FC 6-0 El Mahalla",
+      "season": "2020-2021"
+    },
+    {
+      "date": "2020-09-29",
+      "match": "El Mokawloon 6-0 FC Masr",
+      "season": "2019-2020"
+    },
+    {
+      "date": "2017-12-27",
+      "match": "Ismaily 5-0 El Raja",
+      "season": "2017-2018"
+    },
+    {
+      "date": "2022-07-14",
+      "match": "Cleopatra FC 5-0 Ittihad Alex",
+      "season": "2021-2022"
+    },
+    {
+      "date": "2015-11-12",
+      "match": "Ittihad Alex 0-5 Ismaily",
+      "season": "2015-2016"
+    }
+  ],
+  "referees_50plus": [
+    {
+      "referee": "Mahmoud Nagy",
+      "matches": 85,
+      "gpm": 2.56,
+      "home_win_pct": 38.82
+    },
+    {
+      "referee": "Mahmoud El Banna",
+      "matches": 145,
+      "gpm": 2.54,
+      "home_win_pct": 33.1
+    },
+    {
+      "referee": "Mahmoud Bassiouni",
+      "matches": 91,
+      "gpm": 2.49,
+      "home_win_pct": 35.16
+    },
+    {
+      "referee": "Mohamed Adel",
+      "matches": 141,
+      "gpm": 2.42,
+      "home_win_pct": 36.88
+    },
+    {
+      "referee": "Walid Abdelrazak",
+      "matches": 62,
+      "gpm": 2.4,
+      "home_win_pct": 37.1
+    },
+    {
+      "referee": "Nader Kamar",
+      "matches": 63,
+      "gpm": 2.38,
+      "home_win_pct": 47.62
+    },
+    {
+      "referee": "Mahmoud Ashour",
+      "matches": 112,
+      "gpm": 2.38,
+      "home_win_pct": 34.82
+    },
+    {
+      "referee": "Mohamed Salama",
+      "matches": 60,
+      "gpm": 2.35,
+      "home_win_pct": 33.33
+    },
+    {
+      "referee": "Mohamed El Hanafy",
+      "matches": 143,
+      "gpm": 2.33,
+      "home_win_pct": 33.57
+    },
+    {
+      "referee": "Amin Omar",
+      "matches": 148,
+      "gpm": 2.32,
+      "home_win_pct": 33.78
+    },
+    {
+      "referee": "Gehad Grisha",
+      "matches": 80,
+      "gpm": 2.3,
+      "home_win_pct": 30.0
+    },
+    {
+      "referee": "Mohamed Farouk",
+      "matches": 53,
+      "gpm": 2.28,
+      "home_win_pct": 39.62
+    },
+    {
+      "referee": "Ibrahim Nour Eldin",
+      "matches": 138,
+      "gpm": 2.26,
+      "home_win_pct": 36.23
+    },
+    {
+      "referee": "Mohamed Maarouf",
+      "matches": 142,
+      "gpm": 2.24,
+      "home_win_pct": 35.92
+    },
+    {
+      "referee": "Tarek Magdi",
+      "matches": 107,
+      "gpm": 2.18,
+      "home_win_pct": 29.91
+    },
+    {
+      "referee": "Ahmed El Ghandour",
+      "matches": 119,
+      "gpm": 2.16,
+      "home_win_pct": 32.77
+    },
+    {
+      "referee": "Mohamed El Sabahi",
+      "matches": 113,
+      "gpm": 2.15,
+      "home_win_pct": 40.71
+    },
+    {
+      "referee": "Abdelaziz El Sayed",
+      "matches": 91,
+      "gpm": 2.08,
+      "home_win_pct": 36.26
+    },
+    {
+      "referee": "Ahmed Hamdi",
+      "matches": 64,
+      "gpm": 2.05,
+      "home_win_pct": 37.5
+    }
+  ],
+  "stadiums_100plus": [
+    {
+      "stadium": "30 June Stadium",
+      "matches": 162,
+      "gpm": 2.62,
+      "home_win_pct": 54.94
+    },
+    {
+      "stadium": "Cairo International Stadium",
+      "matches": 304,
+      "gpm": 2.57,
+      "home_win_pct": 52.3
+    },
+    {
+      "stadium": "Ismailia Stadium",
+      "matches": 172,
+      "gpm": 2.28,
+      "home_win_pct": 37.21
+    },
+    {
+      "stadium": "Petrosport Stadium",
+      "matches": 338,
+      "gpm": 2.3,
+      "home_win_pct": 35.21
+    },
+    {
+      "stadium": "Borg El Arab Stadium",
+      "matches": 305,
+      "gpm": 2.35,
+      "home_win_pct": 35.08
+    },
+    {
+      "stadium": "Arab Contractors Stadium",
+      "matches": 214,
+      "gpm": 2.26,
+      "home_win_pct": 32.71
+    },
+    {
+      "stadium": "Gehaz El Reyada Stadium",
+      "matches": 132,
+      "gpm": 2.12,
+      "home_win_pct": 32.58
+    },
+    {
+      "stadium": "Alexandria Stadium",
+      "matches": 258,
+      "gpm": 2.37,
+      "home_win_pct": 32.56
+    },
+    {
+      "stadium": "El Shorta Stadium",
+      "matches": 100,
+      "gpm": 2.11,
+      "home_win_pct": 28.0
+    },
+    {
+      "stadium": "El Salam Stadium",
+      "matches": 170,
+      "gpm": 1.98,
+      "home_win_pct": 27.65
+    },
+    {
+      "stadium": "El Max",
+      "matches": 110,
+      "gpm": 2.0,
+      "home_win_pct": 24.55
+    }
+  ]
+}

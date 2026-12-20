@@ -1,0 +1,103 @@
+{
+  "train_seasons": "2015-2016..2022-2023",
+  "validation_season": "2023-2024",
+  "test_season": "2024-2025 (partial, 153 matches)",
+  "n_train": 2330,
+  "n_valid": 297,
+  "n_test": 153,
+  "features": [
+    "h2h_meetings",
+    "h2h_home_win_rate",
+    "home_form5_ppg",
+    "home_form5_gf",
+    "home_form5_ga",
+    "home_venue5_ppg",
+    "home_season_ppg",
+    "home_season_gf",
+    "home_season_ga",
+    "home_matches_played_hist",
+    "home_rest_days",
+    "home_elo",
+    "away_form5_ppg",
+    "away_form5_gf",
+    "away_form5_ga",
+    "away_venue5_ppg",
+    "away_season_ppg",
+    "away_season_gf",
+    "away_season_ga",
+    "away_matches_played_hist",
+    "away_rest_days",
+    "away_elo",
+    "diff_form5_ppg",
+    "diff_form5_gf",
+    "diff_form5_ga",
+    "diff_venue5_ppg",
+    "diff_season_ppg",
+    "diff_season_gf",
+    "diff_season_ga",
+    "diff_elo"
+  ],
+  "results": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.5017,
+      "log_loss": 0.99,
+      "split": "validation 2023-2024"
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.4052,
+      "log_loss": 1.0333,
+      "split": "test 2024-2025"
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.4848,
+      "log_loss": 0.9917,
+      "split": "validation 2023-2024"
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.3856,
+      "log_loss": 1.0263,
+      "split": "test 2024-2025"
+    },
+    {
+      "model": "Hist Gradient Boosting",
+      "accuracy": 0.4343,
+      "log_loss": 1.0879,
+      "split": "validation 2023-2024"
+    },
+    {
+      "model": "Hist Gradient Boosting",
+      "accuracy": 0.4379,
+      "log_loss": 1.0647,
+      "split": "test 2024-2025"
+    },
+    {
+      "model": "Baseline: always Home",
+      "split": "test 2024-2025",
+      "accuracy": 0.3725,
+      "log_loss": null
+    },
+    {
+      "model": "Baseline: class priors",
+      "split": "test 2024-2025",
+      "accuracy": 0.3725,
+      "log_loss": 1.0966
+    }
+  ],
+  "best_model_by_validation_logloss": "Logistic Regression",
+  "rf_top_features": {
+    "home_season_ga": 0.0364,
+    "away_season_gf": 0.0391,
+    "away_season_ppg": 0.0438,
+    "home_season_ppg": 0.0456,
+    "diff_season_ga": 0.0504,
+    "diff_season_gf": 0.06,
+    "home_elo": 0.06,
+    "away_elo": 0.0624,
+    "diff_season_ppg": 0.0771,
+    "diff_elo": 0.1149
+  }
+}

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/league.zip
+data/raw/
+data/processed/*.csv
+powerbi/fact_*.csv
+powerbi/dim_date.csv
+models/*.pkl

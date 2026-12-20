@@ -1,0 +1,73 @@
+// ============================================================
+// Egyptian Premier League Analytics - DAX measures
+// Create a measures table first (Home > Enter Data > name it "_Measures",
+// load it, delete the default column), then paste each measure below via
+// Modeling > New Measure. Format hints are in the comments.
+// ============================================================
+
+// ---------- Match-level (fact_matches) ----------
+Matches = SUM ( fact_matches[match_count] )                       // #,##0
+Total Goals = SUM ( fact_matches[total_goals] )                   // #,##0
+Goals per Match = DIVIDE ( [Total Goals], [Matches] )             // 0.00
+Home Goals = SUM ( fact_matches[home_goals] )
+Away Goals = SUM ( fact_matches[away_goals] )
+Home Win % = DIVIDE ( SUM ( fact_matches[is_home_win] ), [Matches] )   // %
+Draw % = DIVIDE ( SUM ( fact_matches[is_draw] ), [Matches] )           // %
+Away Win % = DIVIDE ( SUM ( fact_matches[is_away_win] ), [Matches] )   // %
+Both Scored % =
+    DIVIDE ( SUM ( fact_matches[both_scored] ), [Matches] )       // %
+Goalless % =
+    DIVIDE ( COUNTROWS ( FILTER ( fact_matches, fact_matches[total_goals] = 0 ) ), [Matches] )        // %
+Avg Home Goals = DIVIDE ( [Home Goals], [Matches] )               // 0.00
+Avg Away Goals = DIVIDE ( [Away Goals], [Matches] )               // 0.00
+
+// ---------- Team-level (fact_team_match) ----------
+Played = SUM ( fact_team_match[played] )
+Wins = SUM ( fact_team_match[is_win] )
+Draws = SUM ( fact_team_match[is_draw] )
+Losses = SUM ( fact_team_match[is_loss] )
+Points = SUM ( fact_team_match[points] )
+PPG = DIVIDE ( [Points], [Played] )                               // 0.00
+Goals For = SUM ( fact_team_match[goals_for] )
+Goals Against = SUM ( fact_team_match[goals_against] )
+Goal Difference = [Goals For] - [Goals Against]
+GF per Match = DIVIDE ( [Goals For], [Played] )                   // 0.00
+GA per Match = DIVIDE ( [Goals Against], [Played] )               // 0.00
+Clean Sheets = SUM ( fact_team_match[clean_sheet] )
+Clean Sheet % = DIVIDE ( [Clean Sheets], [Played] )               // %
+Win % = DIVIDE ( [Wins], [Played] )                               // %
+Home PPG =
+    CALCULATE ( [PPG], fact_team_match[venue] = "Home" )          // 0.00
+Away PPG =
+    CALCULATE ( [PPG], fact_team_match[venue] = "Away" )          // 0.00
+League Rank =
+    RANKX ( ALL ( dim_team[team] ), [Points], , DESC, Dense )
+
+// ---------- Goals / players (fact_goals) ----------
+Goal Events = SUM ( fact_goals[goal_count] )
+Penalty Goals = SUM ( fact_goals[is_penalty_goal] )
+Penalty Share % = DIVIDE ( [Penalty Goals], [Goal Events] )       // %
+Own Goals = SUM ( fact_goals[is_own_goal] )
+Top Scorer Goals =
+    MAXX ( VALUES ( fact_goals[scorer] ),
+           CALCULATE ( SUM ( fact_goals[goal_count] ),
+                       fact_goals[is_own_goal] = 0 ) )
+Top Scorer Name =
+    VAR t = [Top Scorer Goals]
+    RETURN
+        CONCATENATEX (
+            FILTER ( VALUES ( fact_goals[scorer] ),
+                     CALCULATE ( SUM ( fact_goals[goal_count] ),
+                                 fact_goals[is_own_goal] = 0 ) = t ),
+            fact_goals[scorer], ", " )
+Assists Recorded =
+    COUNTROWS ( FILTER ( fact_goals, NOT ISBLANK ( fact_goals[assist] ) ) )
+
+// ---------- Model page (predictions) ----------
+Model Accuracy =
+    DIVIDE (
+        COUNTROWS ( FILTER ( predictions, predictions[outcome] = predictions[predicted] ) ),
+        COUNTROWS ( predictions ) )                               // %
+Avg Prob Home = AVERAGE ( predictions[prob_H] )                   // %
+Avg Prob Draw = AVERAGE ( predictions[prob_D] )                   // %
+Avg Prob Away = AVERAGE ( predictions[prob_A] )                   // %
