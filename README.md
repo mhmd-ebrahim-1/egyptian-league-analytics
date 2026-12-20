@@ -99,6 +99,26 @@ Desktop:
   **Overview · Teams · Players & Goals · Match Predictor**, with exact
   visuals, fields, filters and QA checkpoints (e.g. Overview must read
   2,907 matches / 6,645 goals / 2.29 goals per match)
+- **`model.tmdl`** — full semantic model (10 tables, 40 measures,
+  13 relationships) ready to apply in Power BI Desktop's TMDL View
+- **`generate_pbir.py` + `pbir_pages/`** — programmatic PBIR report
+  generation: the 4 dashboard pages as version-controlled JSON,
+  validated with 0 errors and QA-checked in Power BI Desktop
+  (Matches 2,907 · Total Goals 6,645 · Goals/Match 2.29 ·
+  Home Win 36.5% · Ahly SC 770 pts, PPG 2.38 · top scorer
+  Hossam Hassan, 77)
+
+An interactive single-file HTML version of the dashboard (season/team
+filters, sortable league table, model page) is in
+[`dashboard/index.html`](dashboard/index.html) — open it in any browser,
+no server needed.
+
+## Chart gallery
+
+![Outcome split](reports/figures/02_outcome_split.png)
+![Points per game, all time](reports/figures/04_ppg_all_time.png)
+![Top scorers](reports/figures/06_top_scorers.png)
+![Common scorelines](reports/figures/08_common_scorelines.png)
 
 ## How to run
 
@@ -129,7 +149,8 @@ egyptian-league-analytics/
 │   ├── insights.json         # every number quoted in this README
 │   └── figures/              # 12 charts
 ├── models/                   # best_model.pkl + metrics.json
-├── powerbi/                  # CSVs, measures.dax, theme.json, build guide
+├── powerbi/                  # CSVs, measures.dax, theme.json, TMDL model, PBIR pages
+├── dashboard/                # interactive single-file HTML dashboard
 └── docs/                     # LinkedIn post draft
 ```
 

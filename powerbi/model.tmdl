@@ -1,0 +1,786 @@
+// Egyptian Premier League Analytics - semantic model (TMDL)
+// Paste into Power BI Desktop: TMDL View > paste > Apply.
+// Source CSVs expected at C:\Users\mhmd\Desktop\egyptian-league-analytics\powerbi
+
+table fact_matches
+    column match_id
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: match_id
+
+    column date_key
+        dataType: int64
+        isHidden
+        summarizeBy: none
+        sourceColumn: date_key
+
+    column date
+        dataType: dateTime
+        summarizeBy: none
+        formatString: yyyy-mm-dd
+        sourceColumn: date
+
+    column season_key
+        dataType: int64
+        isHidden
+        summarizeBy: none
+        sourceColumn: season_key
+
+    column season
+        dataType: string
+        summarizeBy: none
+        sourceColumn: season
+
+    column gameweek
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: gameweek
+
+    column home_team_key
+        dataType: int64
+        isHidden
+        summarizeBy: none
+        sourceColumn: home_team_key
+
+    column home_team
+        dataType: string
+        summarizeBy: none
+        sourceColumn: home_team
+
+    column away_team_key
+        dataType: int64
+        isHidden
+        summarizeBy: none
+        sourceColumn: away_team_key
+
+    column away_team
+        dataType: string
+        summarizeBy: none
+        sourceColumn: away_team
+
+    column home_goals
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: home_goals
+
+    column away_goals
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: away_goals
+
+    column total_goals
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: total_goals
+
+    column outcome
+        dataType: string
+        summarizeBy: none
+        sourceColumn: outcome
+
+    column scoreline
+        dataType: string
+        summarizeBy: none
+        sourceColumn: scoreline
+
+    column home_points
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: home_points
+
+    column away_points
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: away_points
+
+    column is_home_win
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: is_home_win
+
+    column is_draw
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: is_draw
+
+    column is_away_win
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: is_away_win
+
+    column both_scored
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: both_scored
+
+    column referee_key
+        dataType: int64
+        isHidden
+        summarizeBy: none
+        sourceColumn: referee_key
+
+    column referee
+        dataType: string
+        summarizeBy: none
+        sourceColumn: referee
+
+    column stadium_key
+        dataType: int64
+        isHidden
+        summarizeBy: none
+        sourceColumn: stadium_key
+
+    column stadium
+        dataType: string
+        summarizeBy: none
+        sourceColumn: stadium
+
+    column match_count
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: match_count
+
+    partition fact_matches = m
+        mode: import
+        source =
+                let
+                    Source = Csv.Document(File.Contents("C:\Users\mhmd\Desktop\egyptian-league-analytics\powerbi\fact_matches.csv"), [Delimiter=",", Columns=26, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+                    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+                    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"match_id", Int64.Type}, {"date_key", Int64.Type}, {"date", type date}, {"season_key", Int64.Type}, {"season", type text}, {"gameweek", Int64.Type}, {"home_team_key", Int64.Type}, {"home_team", type text}, {"away_team_key", Int64.Type}, {"away_team", type text}, {"home_goals", Int64.Type}, {"away_goals", Int64.Type}, {"total_goals", Int64.Type}, {"outcome", type text}, {"scoreline", type text}, {"home_points", Int64.Type}, {"away_points", Int64.Type}, {"is_home_win", Int64.Type}, {"is_draw", Int64.Type}, {"is_away_win", Int64.Type}, {"both_scored", Int64.Type}, {"referee_key", type number}, {"referee", type text}, {"stadium_key", type number}, {"stadium", type text}, {"match_count", Int64.Type}}),
+                    #"Keys To Int" = Table.TransformColumns(#"Changed Type", {{"referee_key", each if _ = null then null else Int64.From(_), Int64.Type}, {"stadium_key", each if _ = null then null else Int64.From(_), Int64.Type}})
+                in
+                    #"Keys To Int"
+
+table fact_team_match
+    column match_id
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: match_id
+
+    column date_key
+        dataType: int64
+        isHidden
+        summarizeBy: none
+        sourceColumn: date_key
+
+    column date
+        dataType: dateTime
+        summarizeBy: none
+        formatString: yyyy-mm-dd
+        sourceColumn: date
+
+    column season_key
+        dataType: int64
+        isHidden
+        summarizeBy: none
+        sourceColumn: season_key
+
+    column season
+        dataType: string
+        summarizeBy: none
+        sourceColumn: season
+
+    column gameweek
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: gameweek
+
+    column team_key
+        dataType: int64
+        isHidden
+        summarizeBy: none
+        sourceColumn: team_key
+
+    column team
+        dataType: string
+        summarizeBy: none
+        sourceColumn: team
+
+    column opponent_key
+        dataType: int64
+        isHidden
+        summarizeBy: none
+        sourceColumn: opponent_key
+
+    column opponent
+        dataType: string
+        summarizeBy: none
+        sourceColumn: opponent
+
+    column venue
+        dataType: string
+        summarizeBy: none
+        sourceColumn: venue
+
+    column goals_for
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: goals_for
+
+    column goals_against
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: goals_against
+
+    column points
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: points
+
+    column result
+        dataType: string
+        summarizeBy: none
+        sourceColumn: result
+
+    column is_win
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: is_win
+
+    column is_draw
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: is_draw
+
+    column is_loss
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: is_loss
+
+    column clean_sheet
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: clean_sheet
+
+    column failed_to_score
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: failed_to_score
+
+    column played
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: played
+
+    partition fact_team_match = m
+        mode: import
+        source =
+                let
+                    Source = Csv.Document(File.Contents("C:\Users\mhmd\Desktop\egyptian-league-analytics\powerbi\fact_team_match.csv"), [Delimiter=",", Columns=21, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+                    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+                    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"match_id", Int64.Type}, {"date_key", Int64.Type}, {"date", type date}, {"season_key", Int64.Type}, {"season", type text}, {"gameweek", Int64.Type}, {"team_key", Int64.Type}, {"team", type text}, {"opponent_key", Int64.Type}, {"opponent", type text}, {"venue", type text}, {"goals_for", Int64.Type}, {"goals_against", Int64.Type}, {"points", Int64.Type}, {"result", type text}, {"is_win", Int64.Type}, {"is_draw", Int64.Type}, {"is_loss", Int64.Type}, {"clean_sheet", Int64.Type}, {"failed_to_score", Int64.Type}, {"played", Int64.Type}})
+                in
+                    #"Changed Type"
+
+table fact_goals
+    column goal_id
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: goal_id
+
+    column match_id
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: match_id
+
+    column date_key
+        dataType: int64
+        isHidden
+        summarizeBy: none
+        sourceColumn: date_key
+
+    column date
+        dataType: dateTime
+        summarizeBy: none
+        formatString: yyyy-mm-dd
+        sourceColumn: date
+
+    column season_key
+        dataType: int64
+        isHidden
+        summarizeBy: none
+        sourceColumn: season_key
+
+    column season
+        dataType: string
+        summarizeBy: none
+        sourceColumn: season
+
+    column scorer
+        dataType: string
+        summarizeBy: none
+        sourceColumn: scorer
+
+    column assist
+        dataType: string
+        summarizeBy: none
+        sourceColumn: assist
+
+    column assist_type
+        dataType: string
+        summarizeBy: none
+        sourceColumn: assist_type
+
+    column team_scored_key
+        dataType: int64
+        isHidden
+        summarizeBy: none
+        sourceColumn: team_scored_key
+
+    column team_scored
+        dataType: string
+        summarizeBy: none
+        sourceColumn: team_scored
+
+    column team_conceded
+        dataType: string
+        summarizeBy: none
+        sourceColumn: team_conceded
+
+    column scored_home_away
+        dataType: string
+        summarizeBy: none
+        sourceColumn: scored_home_away
+
+    column goal_count
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: goal_count
+
+    column is_penalty_goal
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: is_penalty_goal
+
+    column is_own_goal
+        dataType: int64
+        summarizeBy: sum
+        sourceColumn: is_own_goal
+
+    partition fact_goals = m
+        mode: import
+        source =
+                let
+                    Source = Csv.Document(File.Contents("C:\Users\mhmd\Desktop\egyptian-league-analytics\powerbi\fact_goals.csv"), [Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+                    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+                    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"goal_id", Int64.Type}, {"match_id", Int64.Type}, {"date_key", Int64.Type}, {"date", type date}, {"season_key", Int64.Type}, {"season", type text}, {"scorer", type text}, {"assist", type text}, {"assist_type", type text}, {"team_scored_key", Int64.Type}, {"team_scored", type text}, {"team_conceded", type text}, {"scored_home_away", type text}, {"goal_count", Int64.Type}, {"is_penalty_goal", Int64.Type}, {"is_own_goal", Int64.Type}})
+                in
+                    #"Changed Type"
+
+table dim_team
+    column team_key
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: team_key
+
+    column team
+        dataType: string
+        summarizeBy: none
+        sourceColumn: team
+
+    partition dim_team = m
+        mode: import
+        source =
+                let
+                    Source = Csv.Document(File.Contents("C:\Users\mhmd\Desktop\egyptian-league-analytics\powerbi\dim_team.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+                    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+                    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"team_key", Int64.Type}, {"team", type text}})
+                in
+                    #"Changed Type"
+
+table dim_season
+    column season_key
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: season_key
+
+    column season
+        dataType: string
+        summarizeBy: none
+        sourceColumn: season
+
+    column season_start_year
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: season_start_year
+
+    partition dim_season = m
+        mode: import
+        source =
+                let
+                    Source = Csv.Document(File.Contents("C:\Users\mhmd\Desktop\egyptian-league-analytics\powerbi\dim_season.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+                    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+                    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"season_key", Int64.Type}, {"season", type text}, {"season_start_year", Int64.Type}})
+                in
+                    #"Changed Type"
+
+table dim_date
+    dataCategory: Time
+    column date_key
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: date_key
+
+    column date
+        dataType: dateTime
+        isKey
+        summarizeBy: none
+        formatString: yyyy-mm-dd
+        sourceColumn: date
+
+    column year
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: year
+
+    column month
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: month
+
+    column month_name
+        dataType: string
+        summarizeBy: none
+        sourceColumn: month_name
+
+    column day_name
+        dataType: string
+        summarizeBy: none
+        sourceColumn: day_name
+
+    partition dim_date = m
+        mode: import
+        source =
+                let
+                    Source = Csv.Document(File.Contents("C:\Users\mhmd\Desktop\egyptian-league-analytics\powerbi\dim_date.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+                    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+                    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"date_key", Int64.Type}, {"date", type date}, {"year", Int64.Type}, {"month", Int64.Type}, {"month_name", type text}, {"day_name", type text}})
+                in
+                    #"Changed Type"
+
+table dim_referee
+    column referee_key
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: referee_key
+
+    column referee
+        dataType: string
+        summarizeBy: none
+        sourceColumn: referee
+
+    partition dim_referee = m
+        mode: import
+        source =
+                let
+                    Source = Csv.Document(File.Contents("C:\Users\mhmd\Desktop\egyptian-league-analytics\powerbi\dim_referee.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+                    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+                    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"referee_key", Int64.Type}, {"referee", type text}})
+                in
+                    #"Changed Type"
+
+table dim_stadium
+    column stadium_key
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: stadium_key
+
+    column stadium
+        dataType: string
+        summarizeBy: none
+        sourceColumn: stadium
+
+    partition dim_stadium = m
+        mode: import
+        source =
+                let
+                    Source = Csv.Document(File.Contents("C:\Users\mhmd\Desktop\egyptian-league-analytics\powerbi\dim_stadium.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+                    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+                    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"stadium_key", Int64.Type}, {"stadium", type text}})
+                in
+                    #"Changed Type"
+
+table predictions
+    column match_id
+        dataType: int64
+        summarizeBy: none
+        sourceColumn: match_id
+
+    column season
+        dataType: string
+        summarizeBy: none
+        sourceColumn: season
+
+    column date
+        dataType: dateTime
+        summarizeBy: none
+        formatString: yyyy-mm-dd
+        sourceColumn: date
+
+    column home_team
+        dataType: string
+        summarizeBy: none
+        sourceColumn: home_team
+
+    column away_team
+        dataType: string
+        summarizeBy: none
+        sourceColumn: away_team
+
+    column outcome
+        dataType: string
+        summarizeBy: none
+        sourceColumn: outcome
+
+    column predicted
+        dataType: string
+        summarizeBy: none
+        sourceColumn: predicted
+
+    column prob_A
+        dataType: double
+        summarizeBy: average
+        sourceColumn: prob_A
+
+    column prob_D
+        dataType: double
+        summarizeBy: average
+        sourceColumn: prob_D
+
+    column prob_H
+        dataType: double
+        summarizeBy: average
+        sourceColumn: prob_H
+
+    partition predictions = m
+        mode: import
+        source =
+                let
+                    Source = Csv.Document(File.Contents("C:\Users\mhmd\Desktop\egyptian-league-analytics\powerbi\predictions.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+                    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+                    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"match_id", Int64.Type}, {"season", type text}, {"date", type date}, {"home_team", type text}, {"away_team", type text}, {"outcome", type text}, {"predicted", type text}, {"prob_A", type number}, {"prob_D", type number}, {"prob_H", type number}})
+                in
+                    #"Changed Type"
+
+table _Measures
+    measure Matches = SUM ( fact_matches[match_count] )
+        formatString: #,##0
+
+    measure 'Total Goals' = SUM ( fact_matches[total_goals] )
+        formatString: #,##0
+
+    measure 'Goals per Match' = DIVIDE ( [Total Goals], [Matches] )
+        formatString: 0.00
+
+    measure 'Home Goals' = SUM ( fact_matches[home_goals] )
+        formatString: #,##0
+
+    measure 'Away Goals' = SUM ( fact_matches[away_goals] )
+        formatString: #,##0
+
+    measure 'Home Win %' = DIVIDE ( SUM ( fact_matches[is_home_win] ), [Matches] )
+        formatString: 0.0%
+
+    measure 'Draw %' = DIVIDE ( SUM ( fact_matches[is_draw] ), [Matches] )
+        formatString: 0.0%
+
+    measure 'Away Win %' = DIVIDE ( SUM ( fact_matches[is_away_win] ), [Matches] )
+        formatString: 0.0%
+
+    measure 'Both Scored %' = DIVIDE ( SUM ( fact_matches[both_scored] ), [Matches] )
+        formatString: 0.0%
+
+    measure 'Goalless %' = DIVIDE ( COUNTROWS ( FILTER ( fact_matches, fact_matches[total_goals] = 0 ) ), [Matches] )
+        formatString: 0.0%
+
+    measure 'Avg Home Goals' = DIVIDE ( [Home Goals], [Matches] )
+        formatString: 0.00
+
+    measure 'Avg Away Goals' = DIVIDE ( [Away Goals], [Matches] )
+        formatString: 0.00
+
+    measure Played = SUM ( fact_team_match[played] )
+        formatString: #,##0
+
+    measure Wins = SUM ( fact_team_match[is_win] )
+        formatString: #,##0
+
+    measure Draws = SUM ( fact_team_match[is_draw] )
+        formatString: #,##0
+
+    measure Losses = SUM ( fact_team_match[is_loss] )
+        formatString: #,##0
+
+    measure Points = SUM ( fact_team_match[points] )
+        formatString: #,##0
+
+    measure PPG = DIVIDE ( [Points], [Played] )
+        formatString: 0.00
+
+    measure 'Goals For' = SUM ( fact_team_match[goals_for] )
+        formatString: #,##0
+
+    measure 'Goals Against' = SUM ( fact_team_match[goals_against] )
+        formatString: #,##0
+
+    measure 'Goal Difference' = [Goals For] - [Goals Against]
+        formatString: #,##0
+
+    measure 'GF per Match' = DIVIDE ( [Goals For], [Played] )
+        formatString: 0.00
+
+    measure 'GA per Match' = DIVIDE ( [Goals Against], [Played] )
+        formatString: 0.00
+
+    measure 'Clean Sheets' = SUM ( fact_team_match[clean_sheet] )
+        formatString: #,##0
+
+    measure 'Clean Sheet %' = DIVIDE ( [Clean Sheets], [Played] )
+        formatString: 0.0%
+
+    measure 'Win %' = DIVIDE ( [Wins], [Played] )
+        formatString: 0.0%
+
+    measure 'Home PPG' = CALCULATE ( [PPG], fact_team_match[venue] = "Home" )
+        formatString: 0.00
+
+    measure 'Away PPG' = CALCULATE ( [PPG], fact_team_match[venue] = "Away" )
+        formatString: 0.00
+
+    measure 'League Rank' = RANKX ( ALL ( dim_team[team] ), [Points], , DESC, Dense )
+        formatString: #,##0
+
+    measure 'Goal Events' = SUM ( fact_goals[goal_count] )
+        formatString: #,##0
+
+    measure 'Penalty Goals' = SUM ( fact_goals[is_penalty_goal] )
+        formatString: #,##0
+
+    measure 'Penalty Share %' = DIVIDE ( [Penalty Goals], [Goal Events] )
+        formatString: 0.0%
+
+    measure 'Own Goals' = SUM ( fact_goals[is_own_goal] )
+        formatString: #,##0
+
+    measure 'Top Scorer Goals' =
+            MAXX ( VALUES ( fact_goals[scorer] ),
+            CALCULATE ( SUM ( fact_goals[goal_count] ),
+            fact_goals[is_own_goal] = 0 ) )
+        formatString: #,##0
+
+    measure 'Top Scorer Name' =
+            VAR t = [Top Scorer Goals]
+            RETURN
+            CONCATENATEX (
+            FILTER ( VALUES ( fact_goals[scorer] ),
+            CALCULATE ( SUM ( fact_goals[goal_count] ),
+            fact_goals[is_own_goal] = 0 ) = t ),
+            fact_goals[scorer], ", " )
+
+    measure 'Assists Recorded' = COUNTROWS ( FILTER ( fact_goals, NOT ISBLANK ( fact_goals[assist] ) ) )
+        formatString: #,##0
+
+    measure 'Model Accuracy' =
+            DIVIDE (
+            COUNTROWS ( FILTER ( predictions, predictions[outcome] = predictions[predicted] ) ),
+            COUNTROWS ( predictions ) )
+        formatString: 0.0%
+
+    measure 'Avg Prob Home' = AVERAGE ( predictions[prob_H] )
+        formatString: 0.0%
+
+    measure 'Avg Prob Draw' = AVERAGE ( predictions[prob_D] )
+        formatString: 0.0%
+
+    measure 'Avg Prob Away' = AVERAGE ( predictions[prob_A] )
+        formatString: 0.0%
+
+    column Value
+        dataType: int64
+        isHidden
+        summarizeBy: none
+        sourceColumn: [Value]
+
+    partition _Measures = calculated
+        mode: import
+        source = { 1 }
+
+relationship fact_matches_season_key_dim_season_season_key
+    fromCardinality: many
+    fromColumn: fact_matches.season_key
+    toCardinality: one
+    toColumn: dim_season.season_key
+
+relationship fact_matches_date_key_dim_date_date_key
+    fromCardinality: many
+    fromColumn: fact_matches.date_key
+    toCardinality: one
+    toColumn: dim_date.date_key
+
+relationship fact_matches_home_team_key_dim_team_team_key
+    fromCardinality: many
+    fromColumn: fact_matches.home_team_key
+    toCardinality: one
+    toColumn: dim_team.team_key
+
+relationship fact_matches_away_team_key_dim_team_team_key
+    isActive: false
+    fromCardinality: many
+    fromColumn: fact_matches.away_team_key
+    toCardinality: one
+    toColumn: dim_team.team_key
+
+relationship fact_matches_referee_key_dim_referee_referee_key
+    fromCardinality: many
+    fromColumn: fact_matches.referee_key
+    toCardinality: one
+    toColumn: dim_referee.referee_key
+
+relationship fact_matches_stadium_key_dim_stadium_stadium_key
+    fromCardinality: many
+    fromColumn: fact_matches.stadium_key
+    toCardinality: one
+    toColumn: dim_stadium.stadium_key
+
+relationship fact_team_match_team_key_dim_team_team_key
+    fromCardinality: many
+    fromColumn: fact_team_match.team_key
+    toCardinality: one
+    toColumn: dim_team.team_key
+
+relationship fact_team_match_opponent_key_dim_team_team_key
+    isActive: false
+    fromCardinality: many
+    fromColumn: fact_team_match.opponent_key
+    toCardinality: one
+    toColumn: dim_team.team_key
+
+relationship fact_team_match_season_key_dim_season_season_key
+    fromCardinality: many
+    fromColumn: fact_team_match.season_key
+    toCardinality: one
+    toColumn: dim_season.season_key
+
+relationship fact_team_match_date_key_dim_date_date_key
+    fromCardinality: many
+    fromColumn: fact_team_match.date_key
+    toCardinality: one
+    toColumn: dim_date.date_key
+
+relationship fact_goals_season_key_dim_season_season_key
+    fromCardinality: many
+    fromColumn: fact_goals.season_key
+    toCardinality: one
+    toColumn: dim_season.season_key
+
+relationship fact_goals_date_key_dim_date_date_key
+    fromCardinality: many
+    fromColumn: fact_goals.date_key
+    toCardinality: one
+    toColumn: dim_date.date_key
+
+relationship fact_goals_team_scored_key_dim_team_team_key
+    fromCardinality: many
+    fromColumn: fact_goals.team_scored_key
+    toCardinality: one
+    toColumn: dim_team.team_key

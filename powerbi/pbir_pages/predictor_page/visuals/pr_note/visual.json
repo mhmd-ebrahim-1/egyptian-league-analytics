@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "pr_note",
+  "position": {
+    "x": 20,
+    "y": 60,
+    "z": 2000,
+    "width": 1240,
+    "height": 52,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Trained on 2015-16 to 2022-23, validated on 2023-24, tested on the partial 2024-25 season (153 matches). Features use only pre-match information: Elo, rolling form, season PPG, head-to-head, rest days. Football is noisy: ~41% accuracy vs 37% for always picking Home, log loss 1.03 vs 1.10 for class priors — the probabilities are the product, not the pick.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#9AA5B1"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
